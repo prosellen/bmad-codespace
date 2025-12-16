@@ -1,0 +1,35 @@
+{
+  "name": "BMAD Node.js PoC",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  
+  // Features add extra software (like Docker-in-Docker or GitHub CLI)
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  // Configure tool-specific settings
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "christian-kohler.path-intellisense",
+        "github.copilot",
+        "github.copilot-chat"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+
+  // Automatically forward the Node.js server port
+  "forwardPorts": [3000],
+
+  // Run commands after the container is created
+  "postCreateCommand": "npm install",
+
+  // Ensure the container stays running while you're working
+  "remoteUser": "node"
+}
