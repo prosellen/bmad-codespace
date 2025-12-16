@@ -28,7 +28,7 @@
   "forwardPorts": [3000],
 
   // Run commands after the container is created
-  "postCreateCommand": "npm install",
+  "postCreateCommand": "npm install && npx bmad-method install --yes",
 
   // Ensure the container stays running while you're working
   "remoteUser": "node"
